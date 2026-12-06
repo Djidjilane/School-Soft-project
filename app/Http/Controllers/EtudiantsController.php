@@ -3,25 +3,34 @@
 namespace App\Http\Controllers;
 use App\Models\Formation;
 use App\Models\Etudiant;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Illuminate\Routing\Controller;
 
 class EtudiantsController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(PermissionMiddleware::class . ':view étudiant')->only(['index','show']);
+
+        $this->middleware(PermissionMiddleware::class . ':create étudiant')->only(['create','store']);
+        $this->middleware(PermissionMiddleware::class . ':edit étudiant')->only(['edit','update']);
+        $this->middleware(PermissionMiddleware::class . ':delete étudiant')->only('destroy');
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
-    {
-        $etudiant = Etudiant::all();
+{
+    $etudiants=Etudiant::all();
 
-        return view('etudiant.index', compact('etudiant'));
-
-    }
+    return view('etudiant.index', compact('etudiants'));
+}
     public function create()
     {
-        $formation= Formation::all();
-        return view('etudiant.create', compact('formation'));
+        return view('etudiant.create');
     }
 
 
@@ -36,20 +45,15 @@ class EtudiantsController extends Controller
             'nom' => 'required|string|max:255',
             'prénom' => 'required|string|max:255',
             'date_de_naissance' => 'required|date',
-            'date_inscription' => 'required|date',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2550',
             'num'=>'required|string',
             'adresse'=>'required|string|max:255',
-            'parent1_nom'=>'required|string|max:255',
-            'parent1_tel'=>'required|string|max:255',
-            'parent2_nom'=>'required|string|max:255',
-            'parent2_tel'=>'required|string|max:255',
+            'parent1_nom'=>'nullable|string|max:255',
+            'parent1_tel'=>'nullable|string|max:255',
+            'parent2_nom'=>'nullable|string|max:255',
+            'parent2_tel'=>'nullable|string|max:255',
             'sexe' => 'required|in:Masculin,Féminin',
             'nationalité'=>'required|string|max:255',
-            'mode_inscription'=>'required|in:Payant,Bourse,Demi_Bourse',
-            'etat'=>'required|in:Redouble,Passe',
-            'année_académique'=>'required|string',
-            'idFormation' => 'required|exists:formations,id',
         
         ]);
         $photoPath=null;
@@ -63,7 +67,6 @@ class EtudiantsController extends Controller
             'nom' => $request->nom,
             'prénom' => $request->prénom,
             'date_de_naissance' => $request->date_de_naissance,
-            'date_inscription' => $request->date_inscription,
             'photo' => $photoPath,
             'num' => $request->num,
             'sexe' => $request->sexe,
@@ -72,10 +75,7 @@ class EtudiantsController extends Controller
             'parent1_tel' => $request->parent1_tel,
             'parent2_nom' => $request->parent2_nom,
             'parent2_tel' => $request->parent2_tel,        
-            'idFormation' => $request->idFormation,
-            'mode_inscription' => $request->mode_inscription,
-            'etat' => $request->etat,
-            'année_académique'=> $request->année_académique,
+            
             'nationalité'=> $request->nationalité,
         
         ]);
@@ -91,6 +91,8 @@ class EtudiantsController extends Controller
         $etudiant = Etudiant::findOrFail($id);
         return view('etudiant.show', compact('etudiant'));
     }
+   
+
     public function edit(string $id)
     {
         $etudiant = Etudiant::findOrFail($id);
@@ -109,54 +111,44 @@ class EtudiantsController extends Controller
     
         // Validation des données
         $request->validate([
-            'matricule' => 'required|string|max:255|unique:etudiant',
+            'matricule' => 'required|string|max:255|unique:etudiants,matricule,' . $id,
             'nom' => 'required|string|max:255',
             'prénom' => 'required|string|max:255',
             'date_de_naissance' => 'required|date',
-            'date_inscription' => 'required|date',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'num'=>'required|string',
             'adresse'=>'required|string|max:255',
             'parent1_nom'=>'required|string|max:255',
             'parent1_tel'=>'required|string|max:255',
             'parent2_nom'=>'required|string|max:255',
             'parent2_tel'=>'required|string|max:255',
-            'sexe' => 'required|in:Masculin, Féminin',
+            'sexe' => 'required|in:Masculin,Féminin',
             'nationalité'=>'required|string|max:255',
-            'mode_inscription'=>'required|in: Payant, Bourse, Demi_Bourse',
-            'etat'=>'required|in:Redouble, Passe',
-            'année_académique'=>'required|string',
-            'idFormation' => 'required|exists:formations,id',
+            
 
         ]);
-        $photoPath=null;
-        if($request>hasFile('photo')){
+        $photoPath = $etudiant->photo; // garder l’ancienne photo par défaut
+        if ($request->hasFile('photo')) {
             $photoPath = $request->file('photo')->store('photos', 'public');
         }
     
         // Mise à jour
         $etudiant->update([
-            'matricule'=> $request->matricule,
+            'matricule' => $request->matricule,
             'nom' => $request->nom,
             'prénom' => $request->prénom,
             'date_de_naissance' => $request->date_de_naissance,
-            'date_inscription' => $request->date_inscription,
-            'photo' => $$photoPath,
+            'photo' => $photoPath, // conserve l’ancienne si pas de nouvelle
             'num' => $request->num,
             'adresse' => $request->adresse,
             'parent1_nom' => $request->parent1_nom,
             'parent1_tel' => $request->parent1_tel,
             'parent2_nom' => $request->parent2_nom,
             'parent2_tel' => $request->parent2_tel,
-            'mode_inscription' => $request->mode_inscription,
-            'etat' => $request->etat,
+            'sexe' => $request->sexe,
             'nationalité'=> $request->nationalité,
-
-            'année_académique'=> $request->année_académique,
-            'idFormation' => $request->idFormation,
         ]);
-    
-        return redirect()->route('etudiant.index')->with('success', 'etudiant mise à jour avec succès.');
+                return redirect()->route('etudiant.index')->with('success', 'etudiant mise à jour avec succès.');
     }
         /**
      * Supprimer un étudiant spécifiqetudiant.

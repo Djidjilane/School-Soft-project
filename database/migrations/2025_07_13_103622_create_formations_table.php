@@ -13,11 +13,19 @@ return new class extends Migration
     {
         Schema::create('formations', function (Blueprint $table) {
             $table->id();
+
             $table->string('nom');
+
             $table->enum('cycle',['Licence','Master', 'Doctorat'])->default('Licence');            
             $table->enum('niveau',[1, 2, 3, 4, 5, 6, 7, 8, 9, 10])->default(1);            
             $table->string('désignation');
+
             $table->timestamps();
+            $table->softDeletes();
+
+            
+            
+
         });
     }
 

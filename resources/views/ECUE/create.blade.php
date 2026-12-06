@@ -167,6 +167,14 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+            <div class="form-group">
+                <label for="référence" class="form-label">Référence de l'ECUE</label>
+                <input type="text" id="référence" name="référence" class="form-control @error('référence') is-invalid @enderror" 
+                       value="{{ old('référence') }}" required>
+                @error('référence')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
             <div class="btn-group">
                 <button type="submit" class="btn btn-success">Enregistrer</button>

@@ -29,6 +29,7 @@
             --table-row-hover: #e9ecef;
             --alert-success: #d4edda;
             --alert-success-text: #155724;
+            --modal-overlay: rgba(0, 0, 0, 0.5);
         }
 
         /* Reset */
@@ -148,6 +149,7 @@
 
         .btn-sm {
             padding: 6px 12px;
+            width: 200px;
             font-size: 13px;
         }
 
@@ -188,10 +190,19 @@
             background-color: var(--info-hover);
         }
 
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
         /* Actions */
         .actions {
             display: flex;
-            gap: 10px;          
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -208,17 +219,79 @@
             display: inline;
         }
 
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--light);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--table-header);
+            color: var(--light);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-body p {
+            margin-bottom: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 15px 20px;
+            background-color: var(--table-row-even);
+            border-top: 1px solid var(--border);
+        }
+
         /* Responsive */
-        @media (max-width: 1080px) {
+        @media (max-width: 768px) {
             .header {
                 flex-direction: column;
                 align-items: flex-start;
             }
             
             .actions {
-                flex-direction: row;
-                gap: 20px;
-               
+                flex-direction: column;
+                gap: 5px;
             }
             
             .btn {
@@ -226,10 +299,22 @@
             }
             
             th, td {
-                padding: 500px 600px;
-                font-size: 200px;
+                padding: 8px 10px;
+                font-size: 14px;
             }
             
+            .modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -250,7 +335,6 @@
             <table>
                 <thead>
                     <tr>
-                        <th>#</th>
                         <th>Nom</th>
                         <th>Crédits</th>
                         <th>Semestre</th>
@@ -260,33 +344,79 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($ue as $item)
-                        <tr>
-                            <td>{{ $item->id }}</td>
-                            <td>{{ $item->nom }}</td>
-                            <td>{{ $item->crédits }}</td>
-                            <td>{{ $item->semestre }}</td>
-                            <td>{{ $item->typeUE }}</td>
-                            <td>{{ $item->formation->désignation ?? 'Non défini' }}</td>
-                            <td class="actions">
-                                <a href="{{ route('ue.edit', $item->id) }}" class="btn btn-primary btn-sm">Modifier</a>
-                                <form action="{{ route('ue.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Confirmer la suppression ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
-                                </form>
-                                <a href="{{ route('ue.ecues', $item->id) }}" class="btn btn-info btn-sm">Voir ECUE</a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="empty-message">Aucune UE enregistrée.</td>
-                        </tr>
-                    @endforelse
+                @forelse ($ue as $item)
+    <tr>
+        <td>{{ $item->nom }}</td>
+        <td>{{ $item->crédits }}</td>
+        <td>{{ $item->semestre }}</td>
+        <td>{{ $item->typeUE }}</td>
+        <td>{{ $item->formation->désignation ?? 'Non défini' }}</td>
+        <td >
+        <div class="btn-group btn-sm">
+
+            <a href="{{ route('ue.edit', $item->id) }}" class="btn btn-warning" title="Modifier">
+            <i class="fas fa-edit"></i></a>
+
+
+            <form action="{{ route('ue.destroy', $item->id) }}" 
+                          method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" 
+                                onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette UE ?')"
+                                title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+</div>
+                                </div>
+                            </div>
+
+            <a href="{{ route('ue.ecues', $item->id) }}" class="btn btn-info ">Voir ECUE</a>
+        </td>
+    </tr>
+    @empty
+                    <tr>
+                        <td colspan="5" class="empty-message">Aucune ue disponible.</td>
+                    </tr>
+@endforelse                 
                 </tbody>
             </table>
         </div>
     </div>
+
+    <!-- Modal de suppression --
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmation de suppression</h3>
+                <button type="button" class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer l'UE <strong id="ueName"></strong> ?</p>
+                <p class="text-muted" style="color: var(--text-light); font-size: 14px; margin-top: 10px;">
+                    Cette action est irréversible.
+                </p>
+            </div>
+            <div class="modal-actions">
+                <form id="deleteForm" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                </form>
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+    -->
+
+    
 </body>
 </html>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/formation_index.css') }}">
+@endpush
+@push('scripts')
+<script src="{{ asset('js/formation_index.js') }}"></script>
+@endpush
 @endsection

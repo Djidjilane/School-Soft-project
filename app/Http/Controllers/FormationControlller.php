@@ -1,14 +1,25 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\Formation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Illuminate\Routing\Controller;
+
 
 class FormationControlller extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(PermissionMiddleware::class . ':view formation')->only(['index','show']);
+
+        $this->middleware(PermissionMiddleware::class . ':create formation')->only(['create','store']);
+        $this->middleware(PermissionMiddleware::class . ':edit formation')->only(['edit','update']);
+        $this->middleware(PermissionMiddleware::class . ':delete formation')->only('destroy');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -73,6 +84,7 @@ class FormationControlller extends Controller
         
             $formation = Formation::create([
                 'nom' => $request->nom,
+
                 'niveau' => $request->niveau,
                 'cycle' => $request->cycle,
                 'désignation' => $request->désignation
@@ -84,10 +96,12 @@ class FormationControlller extends Controller
             // Retourner une réponse JSON
             return redirect()->route('formation.index')->with('success',' LA formation a été créée avec succès');;
         } catch (\Exception $e) {
-            return [
+            /*return [
                 "message" => "Une erreur est survenue lors de la création du formation",
                 "erreur" => $e->getMessage()
-            ];
+            ];*/
+           
+
         }
     }
 
@@ -139,5 +153,16 @@ class FormationControlller extends Controller
 
         // Redirection vers la liste avec un message de succès
         return redirect()->route('formation.index')->with('success', 'formation supprimé avec succès.');
+    }
+
+    public function liste_ue(string $id)
+    {
+        $formation = Formation::with('UE')->findOrFail($id);
+        return view('formation.ue', compact('formation'));
+    }
+    public function liste_etudiant(string $id)
+    {
+        $formation = Formation::with('étudiant')->findOrFail($id);
+        return view('formation.etudiant', compact('formation'));
     }
 }

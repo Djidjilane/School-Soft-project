@@ -295,6 +295,8 @@
                             <th>Heures cours</th>
                             <th>Heures TD</th>
                             <th>Heures TPE</th>
+                            <th>Crédits affectés</th>
+
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -305,13 +307,33 @@
                                 <td><span class="hour-badge">{{ $ecue->pivot->nbrHcours }}h</span></td>
                                 <td><span class="hour-badge">{{ $ecue->pivot->nbrHTD }}h</span></td>
                                 <td><span class="hour-badge">{{ $ecue->pivot->nbrHTPE }}h</span></td>
+                                <td><span class="hour-badge">{{ $ecue->pivot->crédits_ecue }}</span></td>
+
                                 <td class="actions">
                                 <a href="{{ route('ue_ecue.edit', $ecue->id) }}" class="btn btn-primary btn-sm">Modifier</a>
-                                <form action="{{ route('ue_ecue.destroy', $ecue->id) }}" method="POST" onsubmit="return confirm('Supprimer cette UE ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
-                                </form>
+                                
+
+                            <!-- Bouton qui ouvre le modal -->
+                            <button type="button" class="btn btn-danger btn-sm" onclick="openModal({{ $ecue->id }})">
+                                Supprimer
+                            </button>
+
+                            <!-- Modal -->
+                            <div id="modal-{{ $ecue->id }}" class="modal">
+                                <div class="modal-content">
+                                    <h3>Confirmation</h3>
+                                    <p>Êtes-vous sûr de vouloir supprimer l'ue <strong>{{ $ecue->nom }}</strong> ?</p>
+
+                                    <div class="modal-actions">
+                                        <form action="{{ route('ue_ecue.destroy', $ecue->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger">Confirmer</button>
+                                        </form>
+                                        <button type="button" class="btn btn-secondary" onclick="closeModal({{ $ecue->id }})">Annuler</button>
+                                    </div>
+                                </div>
+                            </div>
 
                             </tr>
                         @endforeach
@@ -329,4 +351,10 @@
     </div>
 </body>
 </html>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/formation_index.css') }}">
+@endpush
+@push('scripts')
+<script src="{{ asset('js/formation_index.js') }}"></script>
+@endpush
 @endsection

@@ -18,7 +18,8 @@ return new class extends Migration
             $table->integer('nbrHcours');
             $table->integer('nbrHTD');
             $table->integer('nbrHTPE');
-
+            $table->integer('crédits_ecue');
+            $table->unique(['idUE', 'idECUE']);
             $table->timestamps();
         });
     }

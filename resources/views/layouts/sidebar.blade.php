@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sidebar Navigation</title>
+    <!-- Inclure Font Awesome depuis le dossier public de Laravel -->
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <style>
         :root {
             --primary: #4361ee;
@@ -194,8 +196,6 @@
             }
         }
     </style>
-    <!-- Font Awesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <!-- Sidebar Structure -->
@@ -217,7 +217,7 @@
             
             <a href="{{ route('ecue.index') }}" class="menu-item">
                 <i class="menu-icon fas fa-book-open"></i>
-                <span class="menu-text">Eléments Constitutifs d' une UE</span>
+                <span class="menu-text">Eléments Constitutifs d'une UE</span>
             </a>
             
             <a href="{{ route('formation.index') }}" class="menu-item">
@@ -229,7 +229,18 @@
                 <i class="menu-icon fas fa-link"></i>
                 <span class="menu-text">Affectation d'ECUE à une UE</span>
             </a>
-            
+            <a href="{{ route('etudiant.index') }}" class="menu-item">
+                <i class="fas fa-user-graduate mr-4"></i>
+                <span class="menu-text">Etudiants</span>
+            </a>
+            <a href="{{ route('inscription.index') }}" class="menu-item">
+                <i class="menu-icon fas fa-user"></i>
+                <span class="menu-text">Inscription</span>
+            </a>
+            <a href="{{ route('notes.index') }}" class="menu-item">
+                <i class="menu-icon fas fa-link"></i>
+                <span class="menu-text">Gestion de note</span>
+            </a>
             <div class="menu-title">Administration</div>
             
             <a href="#" class="menu-item">

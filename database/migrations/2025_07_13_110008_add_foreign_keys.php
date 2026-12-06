@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('u_e_s', function(Blueprint $table){
+        Schema::table('ues', function(Blueprint $table){
             $table->foreign('idFormation')->references('id')->on('formations')->onDelete('cascade');
         });
         Schema::table('u_e__u_c_u_e_s', function(Blueprint $table){
-            $table->foreign('idUE')->references('id')->on('u_e_s')->onDelete('cascade');
+            $table->foreign('idUE')->references('id')->on('ues')->onDelete('cascade');
         });
         Schema::table('u_e__u_c_u_e_s', function(Blueprint $table){
             $table->foreign('idECUE')->references('id')->on('e_c_u_e_s')->onDelete('cascade');

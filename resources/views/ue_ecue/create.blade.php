@@ -241,6 +241,14 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+            <div class="form-group">
+                <label for="crédits_ecue" class="form-label">Crédit affectés à l'ecue</label>
+                <input type="number" id="crédits_ecue" name="crédits_ecue" class="form-control @error('crédits_ecue') is-invalid @enderror" 
+                       value="{{ old('crédits_ecue') }}" required min="0" step="0.5">
+                @error('crédits_ecue') 
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
             <div class="btn-group">
                 <button type="submit" class="btn btn-success">Créer</button>

@@ -5,37 +5,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajouter une formation</title>
     <style>
-        /* Reset et variables */
-        :root {
-            --primary: #3498db;
-            --primary-dark: #2980b9;
-            --success: #2ecc71;
-            --success-dark: #27ae60;
-            --secondary: #95a5a6;
-            --secondary-dark: #7f8c8d;
-            --danger: #e74c3c;
-            --light: #ffffff;
-            --dark: #2c3e50;
-            --border: #ecf0f1;
-            --text: #333333;
-            --invalid: #f8d7da;
-            --invalid-border: #f5c6cb;
-            --invalid-text: #721c24;
-        }
-        
+        /* Reset et base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            background-color: #f8f9fa;
-            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
             padding: 20px;
         }
         
@@ -43,94 +25,90 @@
         .container {
             max-width: 800px;
             margin: 30px auto;
-            background: var(--light);
+            background: white;
             border-radius: 8px;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             padding: 30px;
         }
         
         /* Titre */
         h2 {
-            color: var(--dark);
+            color: #2c3e50;
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #e1e5eb;
             font-size: 24px;
         }
         
         /* Formulaire */
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
         
         .form-label {
             display: block;
             margin-bottom: 8px;
             font-weight: 500;
-            color: var(--dark);
+            color: #495057;
         }
         
         .form-control, .form-select {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border);
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
             border-radius: 6px;
             font-size: 16px;
-            transition: all 0.3s ease;
-            background-color: var(--light);
+            transition: border-color 0.3s;
         }
         
         .form-control:focus, .form-select:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            border-color: #80bdff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
         }
         
         /* Validation */
         .is-invalid {
-            border-color: var(--invalid-border);
-            background-color: var(--invalid);
+            border-color: #dc3545;
         }
         
         .invalid-feedback {
-            color: var(--invalid-text);
+            color: #dc3545;
             font-size: 14px;
             margin-top: 5px;
-            display: block;
         }
         
         /* Boutons */
         .btn {
             display: inline-block;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 6px;
             font-size: 16px;
             font-weight: 500;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
             border: none;
             text-decoration: none;
         }
         
         .btn-success {
-            background-color: var(--success);
-            color: var(--light);
+            background-color: #28a745;
+            color: white;
         }
         
         .btn-success:hover {
-            background-color: var(--success-dark);
+            background-color: #218838;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
         
         .btn-secondary {
-            background-color: var(--secondary);
-            color: var(--light);
+            background-color: #6c757d;
+            color: white;
         }
         
         .btn-secondary:hover {
-            background-color: var(--secondary-dark);
+            background-color: #5a6268;
             transform: translateY(-2px);
         }
         
@@ -148,6 +126,7 @@
             
             .btn-group {
                 flex-direction: column;
+                gap: 10px;
             }
             
             .btn {
@@ -155,6 +134,8 @@
             }
         }
     </style>
+    <title>Ajouter une formation</title>
+    
 </head>
 <body>
     <div class="container">
@@ -165,11 +146,18 @@
 
             <div class="form-group">
                 <label for="nom" class="form-label">Nom de la formation</label>
-                <input type="text" id="nom" name="nom" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
-                @error('nom')
+                <input type="text" name="nom" id="nom" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                @error('nom') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="désignation" class="form-label">Désignation de la formation</label>
+                <input type="text" id="désignation" name="désignation" class="form-control @error('désignation') is-invalid @enderror" value="{{ old('désignation') }}" required>
+                @error('désignation')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+           
 
             <div class="form-group">
                 <label for="cycle" class="form-label">Cycle</label>
@@ -193,19 +181,16 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
-            <div class="form-group">
-                <label for="désignation" class="form-label">Désignation de la formation</label>
-                <input type="text" id="désignation" name="désignation" class="form-control @error('désignation') is-invalid @enderror" value="{{ old('désignation') }}" required>
-                @error('désignation')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+           
             <div class="btn-group">
                 <button type="submit" class="btn btn-success">Enregistrer</button>
                 <a href="{{ route('formation.index') }}" class="btn btn-secondary">Annuler</a>
             </div>
         </form>
     </div>
+    @push('styles')
+<link rel="stylesheet" href="{{ asset('css/create.css') }}">
+@endpush
 </body>
 </html>
 @endsection

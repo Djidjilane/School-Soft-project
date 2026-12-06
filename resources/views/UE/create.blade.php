@@ -148,7 +148,13 @@
                 <input type="text" name="nom" id="nom" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
                 @error('nom') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
-
+            <div class="form-group">
+                <label for="code" class="form-label">Code de la formation</label>
+                <input type="text" id="code" name="code" class="form-control @error('code') is-invalid @enderror" value="{{ old('code') }}" required>
+                @error('code')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
             <div class="form-group">
                 <label for="crédits" class="form-label">Crédits</label>
                 <input type="number" name="crédits" id="crédits" class="form-control @error('crédits') is-invalid @enderror" value="{{ old('crédits') }}" required>

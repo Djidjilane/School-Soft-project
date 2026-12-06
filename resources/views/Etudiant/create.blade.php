@@ -42,6 +42,70 @@
         }
         
         /* Formulaire */
+        
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Reset et base */
+    
+      
+        
+       
+        
+        /* Formulaire */
         .form-group {
             margin-bottom: 20px;
         }
@@ -134,6 +198,10 @@
                 width: 100%;
             }
         }
+
+
+
+
     </style>
 </head>
 <body>
@@ -145,7 +213,7 @@
             <!-- matricule -->
             <div class="form-group">
                 <label for="matricule" class="form-label">Matricule</label>
-                <input type="text" name="matricule" id="matricule" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="matricule" id="matricule" class="form-control @error('matricule') is-invalid @enderror" value="{{ old('matricule') }}" required>
                 @error('matricule') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <!-- nom -->
@@ -158,7 +226,7 @@
 
             <div class="form-group">
                 <label for="prénom" class="form-label">Prénom(s)</label>
-                <input type="text" name="prénom" id="prénom" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="prénom" id="prénom" class="form-control @error('prénom') is-invalid @enderror" value="{{ old('prénom') }}" required>
                 @error('prénom') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <!-- photo-->
@@ -170,13 +238,13 @@
             <!-- adresse-->
             <div class="form-group">
                 <label for="adresse" class="form-label">Adresse de l'étudiant</label>
-                <input type="text" name="adresse" id="adresse" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="adresse" id="adresse" class="form-control @error('adresse') is-invalid @enderror" value="{{ old('adresse') }}" required>
                 @error('adresse') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
-             <!-- adresse-->
+             <!-- nationalité-->
              <div class="form-group">
                 <label for="nationalité" class="form-label">Nationalité de l'étudiant</label>
-                <input type="text" name="nationalité" id="nationalité" class="form-control @error('nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="nationalité" id="nationalité" class="form-control @error('nationalité') is-invalid @enderror" value="{{ old('nationalité') }}" required>
                 @error('nationalité') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <!-- num -->
@@ -191,52 +259,32 @@
                 <input type="date" name="date_de_naissance" id="date_de_naissance" class="form-control @error('date_de_naissance') is-invalid @enderror" value="{{ old('date_de_naissance') }}" required>
                 @error('date_de_naissance') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
-            <!-- inscription -->
-            <div class="form-group">
-                <label for="date_inscription" class="form-label">Date inscription</label>
-                <input type="date" name="date_inscription" id="date_inscription" class="form-control @error('date_inscription') is-invalid @enderror" value="{{ old('date_inscription') }}" required>
-                @error('date_inscription') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
+            
 
 <!-- parent1 -->
             <div class="form-group">
                 <label for="parent1_nom" class="form-label">Nom du parent/tuteur</label>
-                <input type="text" name="parent1_nom" id="parent1_nom" class="form-control @error('parent1_nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="parent1_nom" id="parent1_nom" class="form-control @error('parent1_nom') is-invalid @enderror" value="{{ old('parent1_nom') }}" >
                 @error('parent1_nom') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             
             <div class="form-group">
                 <label for="parent1_tel" class="form-label">Numéro de téléphone du tuteur/parent</label>
-                <input type="text" name="parent1_tel" id="parent1_tel" class="form-control @error('parent1_tel') is-invalid @enderror" value="{{ old('parent1_tel') }}" required>
+                <input type="text" name="parent1_tel" id="parent1_tel" class="form-control @error('parent1_tel') is-invalid @enderror" value="{{ old('parent1_tel') }}" >
                 @error('parent1_tel') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <!-- parent2 -->
              <div class="form-group">
                 <label for="parent2_nom" class="form-label">Nom du parent2 </label>
-                <input type="text" name="parent2_nom" id="parent2_nom" class="form-control @error('parent2_nom') is-invalid @enderror" value="{{ old('nom') }}" required>
+                <input type="text" name="parent2_nom" id="parent2_nom" class="form-control @error('parent2_nom') is-invalid @enderror" value="{{ old('parent2_nom') }}" >
                 @error('parent2_nom') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <!-- num parent2 -->
             <div class="form-group">
                 <label for="parent2_tel" class="form-label">Numéro de téléphone du parent2</label>
-                <input type="text" name="parent2_tel" id="parent2_tel" class="form-control @error('parent2_tel') is-invalid @enderror" value="{{ old('parent2_tel') }}" required>
+                <input type="text" name="parent2_tel" id="parent2_tel" class="form-control @error('parent2_tel') is-invalid @enderror" value="{{ old('parent2_tel') }}" >
                 @error('parent2_tel') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
-                        <!-- année académic -->
-            <div class="form-group">
-                <label for="année_académique" class="form-label">Année académique</label>
-                <input type="text" name="année_académique" id="année_académique" class="form-control @error('année_académique') is-invalid @enderror" value="{{ old('année_académique') }}" required>
-                @error('année_académique') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-            <!--<div class="form-group">
-                <label for="semestre" class="form-label">Semestre</label>
-                <select name="semestre" id="semestre" class="form-select @error('semestre') is-invalid @enderror">
-                    @for ($i = 1; $i <= 10; $i++)
-                        <option value="{{ $i }}" {{ old('semestre') == $i ? 'selected' : '' }}>Semestre {{ $i }}</option>
-                    @endfor
-                </select>
-                @error('semestre') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div> -->
                 <!-- Sexe -->
             <div class="form-group">
                 <label for="sexe" class="form-label">Sexe</label>
@@ -247,43 +295,6 @@
                 </select>
                 @error('sexe') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
-            <!-- mode inscription -->
-
-            <div class="form-group">
-                <label for="mode_inscription" class="form-label">Mode d'inscription</label>
-                <select name="mode_inscription" id="mode_inscription" class="form-select @error('mode_inscription') is-invalid @enderror">
-                    @foreach (['Payant', 'Bourse', 'Demi_Bourse'] as $type)
-                        <option value="{{ $type }}" {{ old('mode_inscription') == $type ? 'selected' : '' }}>{{ $type }}</option>
-                    @endforeach
-                </select>
-                @error('mode_inscription') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div> 
-                            <!-- etat -->
-
-            <div class="form-group">
-                <label for="etat" class="form-label">Type de passage</label>
-                <select name="etat" id="etat" class="form-select @error('etat') is-invalid @enderror">
-                    @foreach (['Passe', 'Redouble'] as $type)
-                        <option value="{{ $type }}" {{ old('etat') == $type ? 'selected' : '' }}>{{ $type }}</option>
-                    @endforeach
-                </select>
-                @error('etat') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-                <!-- formation -->
-
-            <div class="form-group">
-                <label for="idFormation" class="form-label">Formation associée</label>
-                <select name="idFormation" id="idFormation" class="form-select @error('idFormation') is-invalid @enderror">
-                    @foreach ($formation as $formations)
-                        <option value="{{ $formations->id }}" {{ old('idFormation') == $formations->id ? 'selected' : '' }}>
-                            {{ $formations->nom }}-
-                            {{ $formations->niveau }}-
-                            {{ $formations->cycle }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('idFormation') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
 
             <div class="btn-group">
                 <button type="submit" class="btn btn-success">Créer</button>
@@ -291,6 +302,9 @@
             </div>
         </form>
     </div>
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('css/create.css') }}">
+    @endpush
 </body>
 </html>
 @endsection

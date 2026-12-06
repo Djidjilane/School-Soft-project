@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('e_c_u_e_s', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
+            $table->string('référence');
 
             $table->timestamps();
         });

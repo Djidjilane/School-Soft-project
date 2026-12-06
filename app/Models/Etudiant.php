@@ -3,34 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Etudiant extends Model
 {
+    use HasFactory;
     protected $fillable = [
-        'idFormation',
-        'nom',
-        'prénom',
-        'matricule',
-        'date_de_naissance',
-        'date_inscription',
-        'photo',
-        'adresse',
-        'parent1_nom',
-        'parent1_tel',
-        'parent2_nom',
-        'parent2_tel',
-        'nationalité',
-        'sexe',
-        'mode_inscription',
-        'etat',
-        'année_académique',
-        'num'
+        'nom','prénom','matricule','date_de_naissance',
+        'photo','adresse','parent1_nom','parent1_tel','parent2_nom','parent2_tel',
+        'nationalité','sexe','num'
     ];
-
-  
-
-    public function formation()
+    public function inscription()
     {
-        return $this->belongsTo(Formation::class, 'idFormation');
+        return $this->hasMany(Inscriptions::class, 'idEtudiant');
     }
+    
+   
 }

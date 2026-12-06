@@ -1,14 +1,23 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Illuminate\Routing\Controller;
 use App\Models\ecue;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Validation\ValidationException;
 class ECUEController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(PermissionMiddleware::class . ':view ecue')->only(['index','show']);
+
+        $this->middleware(PermissionMiddleware::class . ':create ecue')->only(['create','store']);
+        $this->middleware(PermissionMiddleware::class . ':edit ecue')->only(['edit','update']);
+        $this->middleware(PermissionMiddleware::class . ':delete ecue')->only('destroy');
+    }
     /**
      * Display a listing of the resource.
      */
@@ -28,37 +37,34 @@ class ECUEController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        try {
-         
-            // Vérifier si l'utilisateur est authentifié
-            //$user = Auth::user();
-            
-            
-            
+ public function store(Request $request)
+{
+    try {
 
-            // Validation des données
-            $request->validate([
-                'nom' => 'required|string|max:255',
-            ]);
-        
-            $ecue = ecue::create([
-                'nom' => $request->nom,
-            ]);
-            //logger($offreEmploi->all()) ;
-            
-            
+        $request->validate([
+            'nom' => 'required|string|max:255',
+            'référence' => 'required|string|max:255',
+        ]);
 
-            // Retourner une réponse JSON
-            return redirect()->route('ecue.index')->with('success',' LA ecue a été créée avec succès');;
-        } catch (\Exception $e) {
-            return [
-                "message" => "Une erreur est survenue lors de la création du ecue",
-                "erreur" => $e->getMessage()
-            ];
-        }
+        ECUE::create([
+            'nom' => $request->nom,
+            'référence' => $request->référence,
+        ]);
+
+        return redirect()
+            ->route('ecue.index')
+            ->with('success', 'L\'ECUE a été créée avec succès');
+
+    } catch (ValidationException $e) {
+        throw $e; // laisse Laravel gérer les erreurs de validation
+
+    } catch (\Exception $e) {
+
+        return redirect()
+            ->back()
+            ->with('error', 'Une erreur est survenue lors de la création de l\'ECUE');
     }
+}
 
     /**
      * Display the specified resource.
@@ -86,9 +92,11 @@ class ECUEController extends Controller
         $ecue = ecue::findOrFail($id);
         $request->validate([
             'nom' => 'required|string|max:255',
+            'référence' => 'required|string|max:255',
+
              ]);
         
-        $ecue->update($request->only(['nom']));
+        $ecue->update($request->only(['nom', 'référence']));
         
         // Redirection vers la liste avec un message de succès
         return redirect()->route('ecue.index')->with('success', 'ecue mis à jour avec succès.');
